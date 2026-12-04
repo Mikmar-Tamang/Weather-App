@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useTheme } from "../context/useTheme";
 
+// Render navigation links and the theme toggle.
 function Navbar() {
   const { theme, toggleTheme } = useTheme();
 

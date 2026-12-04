@@ -1,31 +1,27 @@
 import { useEffect, useState } from "react";
-
 import {
   locations,
   getWeather,
   getWeatherCondition
 } from "../services/weatherAPI";
 
+// Display weather for the selected Nepal location.
 function Home() {
   const [selectedCity, setSelectedCity] = useState(locations[0]);
-
   const [weather, setWeather] = useState(null);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // Load fresh weather whenever the selected location changes.
     async function fetchWeather() {
       try {
         setLoading(true);
         setError("");
-
         const data = await getWeather(
           selectedCity.latitude,
           selectedCity.longitude
         );
-
         setWeather(data);
       } catch (error) {
         console.error("Error fetching weather data:", error);
@@ -34,15 +30,17 @@ function Home() {
         setLoading(false);
       }
     }
-
     fetchWeather();
   }, [selectedCity]);
 
+  // Update the selected location from the dropdown.
   function handleCityChange(event) {
     const city = locations.find(
-      (location) => location.name === event.target.value
+      (location) => {
+        // Find the location matching the selected option.
+        return location.name === event.target.value;
+      }
     );
-
     setSelectedCity(city);
   }
 
@@ -61,6 +59,7 @@ function Home() {
         onChange={handleCityChange}
       >
         {locations.map((location) => (
+          /* Render one dropdown option for each location. */
           <option key={location.name} value={location.name}>
             {location.name}
           </option>
@@ -73,7 +72,6 @@ function Home() {
 
       {!loading && weather && (
         <div className="weather-card">
-
           <h2>{selectedCity.name}</h2>
 
           <h1>
@@ -91,7 +89,6 @@ function Home() {
           <p>
             Wind Speed: {weather.wind_speed_10m} km/h
           </p>
-
         </div>
       )}
 

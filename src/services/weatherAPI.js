@@ -28,6 +28,7 @@ export const locations = [
   }
 ];
 
+// Fetch current weather for the given coordinates.
 export async function getWeather(latitude, longitude) {
   const response = await axios.get(
     "https://api.open-meteo.com/v1/forecast",
@@ -36,7 +37,7 @@ export async function getWeather(latitude, longitude) {
         latitude,
         longitude,
         current:
-          "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
+"temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",
         timezone: "auto"
       }
     }
@@ -50,6 +51,7 @@ export async function getWeather(latitude, longitude) {
   };
 }
 
+// Convert a weather code into a readable condition.
 export function getWeatherCondition(code) {
   if (code === 0) return "Clear Sky";
   if ([1, 2, 3].includes(code)) return "Cloudy";

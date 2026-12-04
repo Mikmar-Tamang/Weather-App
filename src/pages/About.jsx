@@ -1,3 +1,4 @@
+// Describe the app and the technologies it uses.
 function About() {
   return (
     <div className="about">

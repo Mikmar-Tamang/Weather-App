@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+// Render the contact form and manage its input state.
 function Contact() {
   const [form, setForm] = useState({
     name: "",
@@ -7,6 +8,7 @@ function Contact() {
     message: ""
   });
 
+  // Keep the form state in sync with the edited field.
   function handleChange(event) {
     setForm({
       ...form,
@@ -14,6 +16,7 @@ function Contact() {
     });
   }
 
+  // Acknowledge the submission and clear the form.
   function handleSubmit(event) {
     event.preventDefault();
 
